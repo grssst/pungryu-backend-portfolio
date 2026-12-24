@@ -1,0 +1,26 @@
+Local run • generated rows only • 50,000 records, 20 rows per page
+6 warmups + 40 timed iterations / variant / page
+
+SQLite 3.50.3, Java 21.0.13.1+2-LTS, Windows 11
+page=0 method=window p50=180.294 ms p95=191.345 ms
+page=0 method=index p50=4.942 ms p95=5.768 ms
+page=249 method=window p50=172.185 ms p95=181.622 ms
+page=249 method=index p50=5.069 ms p95=6.061 ms
+page=2499 method=window p50=180.971 ms p95=192.136 ms
+page=2499 method=index p50=7.135 ms p95=8.317 ms
+
+Independent rebuild of the public sample
+SQLite 3.50.3, Java 21.0.13.1+2-LTS, Windows 11
+page=0 method=window p50=169.106 ms p95=192.552 ms
+page=0 method=index p50=4.986 ms p95=5.499 ms
+page=249 method=window p50=195.003 ms p95=259.251 ms
+page=249 method=index p50=5.729 ms p95=9.843 ms
+page=2499 method=window p50=187.842 ms p95=197.497 ms
+page=2499 method=index p50=8.008 ms p95=9.115 ms
+
+Local Docker rollout with scratch volumes
+Live: blue 1111111111111111. Previous: none none.
+Live: green 2222222222222222. Previous: blue 1111111111111111.
+Protected busy slot 75
+Live: blue 1111111111111111. Previous: green 2222222222222222.
+{ samples: 165, failed: 0 }
