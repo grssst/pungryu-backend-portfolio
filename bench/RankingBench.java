@@ -10,6 +10,17 @@ public final class RankingBench {
         SELECT RANK() OVER (ORDER BY mm DESC),nickname,mm,amount,area,caught
         FROM angler_best WHERE fish=? ORDER BY mm DESC,caught,rowid LIMIT ? OFFSET ?
         """;
+    // Mirror the length branch of CatchRecords.page only for plan inspection.
+    // The timed path and parity checks below always use the actual implementation.
+    static void explain(Connection db, String label, String sql, int... values) throws SQLException {
+        System.out.println("PLAN "+label);
+        try (var stmt=db.prepareStatement("EXPLAIN QUERY PLAN "+sql)) {
+            for (int i=0; i<values.length; i++) stmt.setInt(i+1, values[i]);
+            try (var rows=stmt.executeQuery()) {
+                while (rows.next()) System.out.println("  "+rows.getString("detail"));
+            }
+        }
+    }
     static CatchRecords.Page baseline(String url, int page) throws SQLException {
         try (var db = DriverManager.getConnection(url)) {
             db.setAutoCommit(false);
@@ -49,6 +60,13 @@ public final class RankingBench {
                     rs.next();
                     System.out.println("SQLite "+rs.getString(1)+", Java "+Runtime.version()+", "+System.getProperty("os.name"));
                 }
+                explain(db,"window",BEFORE,2,CatchRecords.PAGE_SIZE,0);
+                explain(db,"page","""
+                    SELECT nickname,mm,amount,area,caught FROM angler_best
+                    WHERE fish=? ORDER BY mm DESC,caught,rowid LIMIT ? OFFSET ?
+                    """,2,CatchRecords.PAGE_SIZE,0);
+                explain(db,"higher","SELECT COUNT(*) FROM angler_best WHERE fish=? AND mm>?",2,510);
+                explain(db,"total","SELECT COUNT(*) FROM angler_best WHERE fish=?",2);
             }
             for (int page:new int[]{0, 249, 2499}) {
                 var expected=baseline(url,page);

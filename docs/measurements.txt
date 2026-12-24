@@ -24,3 +24,12 @@ Live: green 2222222222222222. Previous: blue 1111111111111111.
 Protected busy slot 75
 Live: blue 1111111111111111. Previous: green 2222222222222222.
 { samples: 165, failed: 0 }
+
+Public CI run 51567618282, commit 5a233c1 (Linux)
+SQLite 3.50.3, Java 21.0.13.1+2-LTS
+page=0 method=window p50=66.271 ms p95=70.727 ms
+page=0 method=index p50=2.075 ms p95=2.362 ms
+page=249 method=window p50=66.850 ms p95=67.554 ms
+page=249 method=index p50=2.249 ms p95=2.639 ms
+page=2499 method=window p50=78.357 ms p95=79.663 ms
+page=2499 method=index p50=4.721 ms p95=4.924 ms

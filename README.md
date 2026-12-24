@@ -10,7 +10,7 @@
 
 | 구현 과제 | 선택과 검증 |
 |---|---|
-| [랭킹 지연](docs/ranking.md) | 가상 기록 5만 건에서 첫 20행 조회 p50 **180.29 → 4.94ms**. 원본 쿼리와 결과 행 전체 대조 |
+| [랭킹 지연](docs/ranking.md) | 가상 기록 5만 건에서 첫 20행 조회 p50 **180.29 → 4.94ms**. [실행 계획과 두 환경의 측정 결과](docs/ranking.md#실행-계획에서-사라진-작업) |
 | [구매 정합성](docs/transactions.md) | 같은 주문 8건을 두 원장 인스턴스에 동시 제출. 장비 1개, 영수증 1장, 잔액 1회 차감 |
 | [실시간 상태](docs/realtime.md) | 방별 스냅샷과 메시지 재사용. 느린 연결에는 위치 프레임을 쌓지 않고 채팅은 별도 큐에 저장 |
 | [배포와 복귀](docs/delivery.md) | 로컬 Docker에서 기존·신규 연결을 유지하고 이전 버전으로 복귀. HTTP 표본 **165건 중 실패 0건** |
@@ -48,7 +48,7 @@ sh gradlew test rankingBench
 
 - [RankBoundaryTest](src/test/java/kr/pungryu/RankBoundaryTest.java)는 동점이 여러 페이지에 걸쳐 있는 체장·마릿수·비거리 기록을 SQL `RANK()` 결과와 대조한다.
 - [RankingBench](bench/RankingBench.java)는 임시 SQLite 파일에 한 어종의 기록 50,000건을 만들고 첫 페이지, 250번째, 마지막 페이지 순서로 기존·개선 조회를 번갈아 실행한다.
-- 공개본에 포함한 `CatchRecords.java`는 게임 서버의 소스와 같다. 거래와 WebSocket 문서는 해당 코드 일부와 검증 과정을 발췌했다. 공개 CI는 이 저장소에 포함된 랭킹 예제만 검증한다.
+- 공개본에 포함한 `CatchRecords.java`는 게임 서버의 소스와 같다. 성능 측정 예제에는 실행 계획 출력도 추가했다. 구매와 WebSocket 문서에는 서버 코드와 검증 과정을 발췌했다. 공개 CI는 이 저장소에 포함된 랭킹 예제만 검증한다.
 
 ## 다음에 검증할 것
 
